@@ -1,0 +1,4 @@
+# personal photos stay on this computer
+photos/*
+!photos/README.md
+config.local.js

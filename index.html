@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Merry Christmas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap">
+  <link rel="stylesheet" href="style.css?v=10">
+</head>
+<body data-mode="idle">
+  <canvas id="scene" aria-label="An animated Christmas tree with hanging photos"></canvas>
+
+  <!-- glowing dot that follows the index finger -->
+  <div id="cursor" class="cursor hidden" aria-hidden="true"><div class="ring"></div><div class="dot"></div></div>
+
+  <div id="hud" class="hud hidden">
+    <div class="toolbar">
+      <button id="btnLetter" class="pill" type="button" title="Open the letter (L)">Letter</button>
+      <button id="btnHearts" class="pill" type="button" title="Hearts (H)">Hearts</button>
+      <button id="btnCamera" class="pill" type="button" title="Hand gestures on/off">Camera</button>
+      <button id="btnMute" class="pill" type="button" title="Mute (M)">Sound on</button>
+    </div>
+
+    <div id="hints" class="hints">
+      <button id="hintsToggle" class="hints-toggle" type="button" aria-expanded="true">How to play</button>
+      <div id="hintBody" class="hint-body"></div>
+    </div>
+
+    <div id="camBox" class="cam hidden">
+      <video id="video" playsinline muted></video>
+      <canvas id="camOverlay"></canvas>
+      <div id="camStatus" class="cam-status">Starting camera…</div>
+      <div class="cam-note">stays on this device</div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="start" class="start">
+    <div class="start-card">
+      <h1 id="startTitle">Merry Christmas</h1>
+      <p id="startSub" class="sub"></p>
+      <button id="btnStartCam" class="btn primary" type="button">Open with camera</button>
+      <button id="btnStartNoCam" class="btn ghost" type="button">Open without camera</button>
+      <p class="privacy">The camera lets you use your hands. Nothing is recorded or sent anywhere.</p>
+      <p id="startStatus" class="status"></p>
+    </div>
+  </div>
+
+  <div id="letter" class="letter hidden">
+    <div id="envelope" class="envelope" aria-hidden="true">
+      <div class="env-back"></div>
+      <div class="env-paper"></div>
+      <div class="env-front"><span id="envTo" class="env-to"></span></div>
+      <div class="env-flap"></div>
+      <div class="env-seal"></div>
+    </div>
+    <div id="letterCard" class="letter-card" role="dialog" aria-label="Letter">
+      <button id="letterClose" class="close" type="button" aria-label="Close letter">✕</button>
+      <div id="letterText" class="letter-text"></div>
+      <p class="letter-hint">make a fist, or tap ✕, to close</p>
+    </div>
+  </div>
+
+  <script src="config.js?v=10"></script>
+  <!-- your private settings, if this computer has them (not on GitHub) -->
+  <script src="config.local.js?v=10" onerror="this.remove()"></script>
+  <script src="tree.js?v=10"></script>
+  <script src="gestures.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+</body>
+</html>
